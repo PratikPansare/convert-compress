@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1FB866"/>
+      <stop offset="1" stop-color="#0B7A43"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+  <!-- big file -->
+  <path d="M40 46 Q40 38 48 38 H110 L136 64 V172 Q136 180 128 180 H48 Q40 180 40 172 Z" fill="#E3FBEE"/>
+  <path d="M110 38 V56 Q110 64 118 64 H136 Z" fill="#9FE3BD"/>
+  <rect x="56" y="86" width="62" height="10" rx="5" fill="#2BA864"/>
+  <rect x="56" y="108" width="62" height="10" rx="5" fill="#2BA864"/>
+  <rect x="56" y="130" width="44" height="10" rx="5" fill="#2BA864"/>
+  <rect x="56" y="152" width="54" height="10" rx="5" fill="#2BA864"/>
+  <!-- small file -->
+  <path d="M160 104 Q160 98 166 98 H198 L214 114 V174 Q214 180 208 180 H166 Q160 180 160 174 Z" fill="#FFFFFF"/>
+  <path d="M198 98 V108 Q198 114 204 114 H214 Z" fill="#BFEFD3"/>
+  <rect x="172" y="128" width="30" height="7" rx="3.5" fill="#2BA864"/>
+  <rect x="172" y="144" width="30" height="7" rx="3.5" fill="#2BA864"/>
+  <rect x="172" y="160" width="20" height="7" rx="3.5" fill="#2BA864"/>
+  <!-- arrow big -> small -->
+  <path d="M58 206 H190" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M176 190 L198 206 L176 222" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>
