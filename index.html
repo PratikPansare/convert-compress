@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Convert &amp; Compress – Offline File Converter &amp; Video Compressor for Windows</title>
+<meta name="description" content="Convert and compress videos, photos, audio, documents and PDFs right on your Windows PC. Nothing is uploaded: faster than online converters, private, no file-size limits. Free on the Microsoft Store.">
+<meta name="keywords" content="file converter, video compressor, offline file converter, compress video to 25MB, HEIC to JPG, images to PDF, combine images into one PDF, MP4 converter, Windows right-click converter, private file converter">
+<link rel="canonical" href="https://pratikpansare.github.io/convert-compress/">
+<meta name="theme-color" content="#050915">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Convert &amp; Compress">
+<meta property="og:title" content="Convert &amp; Compress – files converted on your PC, never uploaded">
+<meta property="og:description" content="Offline file converter and video compressor for Windows. Private, fast, no limits. Free on the Microsoft Store.">
+<meta property="og:url" content="https://pratikpansare.github.io/convert-compress/">
+<meta property="og:image" content="https://pratikpansare.github.io/convert-compress/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Convert &amp; Compress – offline file converter for Windows">
+<meta name="twitter:description" content="Convert and compress files on your PC. Nothing is ever uploaded.">
+<meta name="twitter:image" content="https://pratikpansare.github.io/convert-compress/img/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Convert & Compress: Local File Converter",
+  "alternateName": "Convert & Compress",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "File converter",
+  "description": "Offline file converter and video compressor for Windows. Converts and compresses videos, photos, audio, documents and PDFs locally from the File Explorer right-click menu. Nothing is uploaded.",
+  "url": "https://pratikpansare.github.io/convert-compress/",
+  "downloadUrl": "https://apps.microsoft.com/detail/9P6XKK0WPBR7",
+  "installUrl": "https://apps.microsoft.com/detail/9P6XKK0WPBR7",
+  "image": "https://pratikpansare.github.io/convert-compress/img/og.png",
+  "screenshot": "https://pratikpansare.github.io/convert-compress/img/shot-progress.webp",
+  "softwareVersion": "1.3",
+  "author": {"@type": "Person", "name": "Pratik Pansare"},
+  "offers": [
+    {"@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free"},
+    {"@type": "Offer", "price": "6.99", "priceCurrency": "USD", "name": "Convert & Compress Pro (optional one-time add-on)"}
+  ],
+  "featureList": ["Convert and compress files locally without uploading", "Compress video to fit 25 MB or 10 MB", "HEIC to JPG", "Combine images into one PDF", "Word, Excel and PowerPoint to PDF", "Batch conversion from the right-click menu"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Are my files uploaded anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. Convert & Compress processes every file on your own PC. Nothing is uploaded, stored on a server or shared, and it works with no internet connection."}},
+    {"@type": "Question", "name": "Is Convert & Compress free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every conversion and built-in preset is free, with no watermarks or file-size limits. An optional one-time Pro add-on adds custom presets, graphics-card encoding, output rules and metadata stripping."}},
+    {"@type": "Question", "name": "Why is a local converter faster than an online converter?", "acceptedAnswer": {"@type": "Answer", "text": "Online converters have to upload your file, wait in a queue and send the result back. A local converter skips all of that and starts immediately on your own processor and graphics card."}},
+    {"@type": "Question", "name": "How do I compress a video to 25 MB for Discord or email?", "acceptedAnswer": {"@type": "Answer", "text": "Right-click the video in File Explorer, choose Convert / Compress and pick Compress to fit 25 MB. The app sizes the video to fit automatically."}},
+    {"@type": "Question", "name": "Can I combine several images into one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Select the images, right-click and choose Combine into one PDF. You get one page per image, with or without margins."}},
+    {"@type": "Question", "name": "Which Windows versions are supported?", "acceptedAnswer": {"@type": "Answer", "text": "Windows 10 (version 2004 or newer) and Windows 11, on 64-bit PCs."}}
+  ]
+}
+</script>
+
+<style>
+:root{
+  --bg:#050915; --bg2:#0A1022; --card:rgba(255,255,255,.04); --line:rgba(148,173,255,.12);
+  --text:#EAF0FB; --muted:#9AA9C7; --blue:#3B82F6; --blue2:#1D4ED8; --sky:#93C5FD; --ok:#22C55E; --okm:#86EFAC; --amber:#F5B544;
+  --radius:22px; --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(var(--maxw),100% - 40px);margin-inline:auto}
+h1,h2,h3{line-height:1.12;letter-spacing:-.025em;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,54px)}
+h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sky)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--blue);border-radius:2px}
+.lead{color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:640px}
+.grad{background:linear-gradient(100deg,#8FBFFF 0%,#3B82F6 42%,#34D399 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+section{padding:120px 0;position:relative}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* background glow */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.glow span:nth-child(1){width:620px;height:620px;background:#1D4ED8;top:-180px;left:-140px}
+.glow span:nth-child(2){width:520px;height:520px;background:#0E5A8A;top:30%;right:-180px;animation-duration:28s}
+.glow span:nth-child(3){width:420px;height:420px;background:#0F766E;bottom:-160px;left:30%;opacity:.18;animation-duration:34s}
+@keyframes drift{to{transform:translate(60px,80px) scale(1.12)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background-image:radial-gradient(rgba(255,255,255,.7) 1px,transparent 1px);background-size:3px 3px}
+
+/* nav */
+header{position:fixed;top:14px;left:0;right:0;z-index:50;transition:top .3s}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 16px;border:1px solid transparent;border-radius:18px;transition:background .35s,border-color .35s,backdrop-filter .35s}
+header.scrolled .nav{background:rgba(8,12,28,.72);border-color:var(--line);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+.brand img{width:32px;height:32px}
+.links{display:flex;gap:6px}
+.links a{padding:8px 14px;border-radius:10px;color:var(--muted);font-size:15px;font-weight:500;transition:color .2s,background .2s}
+.links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+/* buttons */
+.btn{--h:52px;display:inline-flex;align-items:center;gap:10px;height:var(--h);padding:0 22px;border-radius:14px;font-weight:600;font-size:16px;position:relative;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.btn-primary{background:linear-gradient(135deg,#5B9BFF,#2563EB);color:#fff;box-shadow:0 10px 30px -10px rgba(59,130,246,.7),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px -10px rgba(59,130,246,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-primary svg{width:20px;height:20px}
+.btn-ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{background:rgba(255,255,255,.07);transform:translateY(-2px)}
+.btn-sm{--h:42px;padding:0 16px;font-size:15px;border-radius:12px}
+
+/* hero */
+.hero{padding:170px 0 90px;min-height:100svh;display:flex;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5.2vw,68px);margin:18px 0 22px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .note{margin-top:16px;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.chip{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--sky);background:rgba(59,130,246,.07)}
+
+/* hero animation */
+.stage{position:relative;aspect-ratio:1/1;max-width:520px;margin-left:auto;width:100%}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1px dashed rgba(159,227,189,.22);animation:spin 40s linear infinite}
+.ring.r2{inset:18%;animation-duration:28s;animation-direction:reverse;border-style:solid;border-color:rgba(159,227,189,.08)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.device{position:absolute;inset:24%;border-radius:32%;background:linear-gradient(160deg,#22C06C,#0A7140);box-shadow:0 40px 80px -30px rgba(59,130,246,.6),inset 0 1px 0 rgba(255,255,255,.3);display:grid;place-items:center;transition:transform .2s ease-out}
+.doc{position:absolute;background:#EAFBF1;border-radius:10%;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.doc::after{content:"";position:absolute;top:0;right:0;width:26%;aspect-ratio:1;background:#9FE3BD;border-bottom-left-radius:30%;border-top-right-radius:30%}
+.doc i{position:absolute;left:16%;height:7%;border-radius:9px;background:#2BA864}
+.doc.big{width:42%;height:56%;left:14%;top:16%;animation:shrinkPulse 4.2s cubic-bezier(.6,0,.2,1) infinite}
+.doc.big i:nth-child(1){top:32%;width:62%}.doc.big i:nth-child(2){top:46%;width:62%}.doc.big i:nth-child(3){top:60%;width:44%}.doc.big i:nth-child(4){top:74%;width:54%}
+.doc.small{width:26%;height:34%;right:14%;top:38%;background:#fff;animation:popIn 4.2s cubic-bezier(.6,0,.2,1) infinite}
+.doc.small i{height:8%}.doc.small i:nth-child(1){top:40%;width:56%}.doc.small i:nth-child(2){top:58%;width:56%}.doc.small i:nth-child(3){top:76%;width:38%}
+.arrow{position:absolute;left:16%;right:20%;bottom:13%;height:6%;border-radius:9px;background:#fff;transform-origin:left;animation:arrow 4.2s cubic-bezier(.6,0,.2,1) infinite}
+.arrow::after{content:"";position:absolute;right:-6%;top:50%;width:22%;aspect-ratio:1;border-top:solid #fff;border-right:solid #fff;border-width:clamp(6px,1.4vw,10px);transform:translateY(-50%) rotate(45deg);border-radius:3px}
+@keyframes shrinkPulse{0%,10%{transform:scale(1)}45%{transform:scale(.92)}60%,100%{transform:scale(1)}}
+@keyframes popIn{0%,20%{transform:scale(.6) translateX(-40%);opacity:0}50%{transform:scale(1.08);opacity:1}62%,100%{transform:scale(1);opacity:1}}
+@keyframes arrow{0%,12%{transform:scaleX(.1);opacity:.3}45%,100%{transform:scaleX(1);opacity:1}}
+.float{position:absolute;padding:8px 12px;border-radius:12px;font-size:13px;font-weight:700;background:rgba(10,16,36,.78);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.float b{color:var(--sky)}
+.f1{top:6%;left:4%}.f2{top:12%;right:0;animation-delay:-2s}.f3{bottom:8%;left:0;animation-delay:-4s}.f4{bottom:4%;right:8%;animation-delay:-1s}
+@keyframes bob{50%{transform:translateY(-12px)}}
+
+/* trust strip */
+.strip{border-block:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden;padding:20px 0}
+.marquee{display:flex;gap:56px;width:max-content;animation:marquee 32s linear infinite}
+.marquee span{display:flex;align-items:center;gap:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+.marquee svg{width:20px;height:20px;color:var(--ok)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* compare */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px}
+.lane{border:1px solid var(--line);border-radius:var(--radius);padding:30px;background:var(--card)}
+.lane.good{background:linear-gradient(180deg,rgba(34,197,94,.10),rgba(34,197,94,.02));border-color:rgba(34,197,94,.35)}
+.lane h3{display:flex;align-items:center;justify-content:space-between}
+.lane .tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--muted)}
+.lane.good .tag{background:rgba(34,197,94,.18);color:var(--okm)}
+.steps{margin-top:22px;display:grid;gap:14px}
+.step{display:grid;grid-template-columns:118px 1fr 58px;gap:12px;align-items:center;font-size:14px;color:var(--muted)}
+.bar{height:10px;border-radius:9px;background:rgba(255,255,255,.06);overflow:hidden}
+.bar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#F59E0B,#F97316);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.lane.good .bar b{background:linear-gradient(90deg,#2BD27A,#12924F)}
+.in .bar b{width:var(--w)}
+.step em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right;color:var(--text);font-weight:600}
+.lane ul{margin-top:22px;list-style:none;display:grid;gap:8px;font-size:15px;color:var(--muted)}
+.lane li{display:flex;gap:10px}
+.lane li::before{content:"✕";color:#F97316;font-weight:800}
+.lane.good li::before{content:"✓";color:var(--ok)}
+
+/* how */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:20px}
+.flow{display:grid;gap:14px;margin-top:30px}
+.flow div{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:16px;border:1px solid transparent;transition:background .3s,border-color .3s}
+.flow div:hover{background:var(--card);border-color:var(--line)}
+.flow b{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:rgba(59,130,246,.15);color:var(--sky);font-weight:800}
+.flow p{color:var(--muted);font-size:15px}
+.menu-demo{position:relative;padding:34px;border-radius:var(--radius);border:1px solid var(--line);background:linear-gradient(160deg,#0D1631,#080D1D);min-height:420px;overflow:hidden}
+.file{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);width:max-content;font-size:14px}
+.file .ic{width:30px;height:36px;border-radius:6px;background:linear-gradient(160deg,#5BA8FF,#2B6CD9);position:relative}
+.file .ic::after{content:"MP4";position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:8px;font-weight:800;color:#fff}
+.ctx{position:absolute;left:70px;top:96px;width:220px;padding:6px;border-radius:12px;background:#1E2522;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);font-size:14px}
+.ctx div{padding:8px 12px;border-radius:8px;color:#D9E6DF;display:flex;justify-content:space-between;cursor:default;transition:background .15s}
+.ctx div:hover{background:rgba(255,255,255,.08)}
+.ctx .hl{background:rgba(59,130,246,.22);color:#fff}
+.ctx hr{border:0;border-top:1px solid rgba(255,255,255,.08);margin:4px 6px}
+.sub{position:absolute;left:276px;top:142px;width:max-content;min-width:240px;padding:6px;border-radius:12px;background:#1E2522;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 60px -20px rgba(0,0,0,.8);font-size:14px;opacity:0;transform:translateX(-10px);transition:opacity .4s .3s,transform .4s .3s}
+.in .sub{opacity:1;transform:none}
+.sub div{padding:8px 12px;border-radius:8px;color:#D9E6DF;transition:background .15s;cursor:default;white-space:nowrap}
+.sub div:hover,.sub .on{background:rgba(59,130,246,.22);color:#fff}
+.sub small{color:var(--amber);font-weight:700;margin-right:6px}
+.cursor{position:absolute;width:20px;height:20px;left:330px;top:228px;transition:transform .8s 1s cubic-bezier(.2,.8,.2,1)}
+.in .cursor{transform:translate(70px,26px)}
+
+/* features */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
+.card{position:relative;padding:28px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(59,130,246,.16),transparent 45%);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(59,130,246,.4)}
+.card:hover::before{opacity:1}
+.card .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(59,130,246,.13);color:var(--sky);margin-bottom:18px;transition:transform .35s}
+.card:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.card .ico svg{width:24px;height:24px}
+.card p{color:var(--muted);font-size:15px;margin-top:8px}
+.card .fmt{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.card .fmt span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:7px;background:rgba(255,255,255,.06);color:#C9DDD2}
+
+/* gallery */
+.feature-shot{margin:56px auto 0;max-width:1040px;perspective:1400px}
+.feature-shot .shot{transform:rotateX(16deg) scale(.94);transform-origin:center top;box-shadow:0 60px 120px -40px rgba(59,130,246,.45);transition:transform .2s linear}
+.gallery{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0B1022;position:relative;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.shot:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 40px 80px -30px rgba(59,130,246,.35)}
+.shot img{width:100%;height:auto}
+.shot figcaption{position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:10px;background:rgba(6,10,24,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line)}
+
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:56px}
+.stat{padding:26px;border-radius:var(--radius);border:1px solid var(--line);background:var(--card)}
+.stat strong{display:flex;align-items:baseline;gap:2px;font-size:clamp(46px,5.4vw,68px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.stat .sym{font-size:.6em;font-weight:700;color:var(--sky);letter-spacing:0}
+.stat .inf{font-size:1.05em;line-height:.9}
+.stat > span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:56px;max-width:920px;margin-inline:auto}
+.plan{padding:34px;border-radius:26px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:transform .35s}
+.plan:hover{transform:translateY(-6px)}
+.plan.pro{background:linear-gradient(170deg,rgba(59,130,246,.16),rgba(255,255,255,.02) 60%);border-color:rgba(59,130,246,.45);position:relative}
+.plan.pro::after{content:"One-time";position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--amber);color:#2A1B00}
+.price{font-size:44px;font-weight:800;letter-spacing:-.03em;margin:10px 0 4px}
+.price small{font-size:16px;color:var(--muted);font-weight:500}
+.plan ul{list-style:none;margin:20px 0 28px;display:grid;gap:10px;color:var(--muted);font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--ok);font-weight:800}
+.plan .btn{margin-top:auto;justify-content:center}
+
+/* faq */
+.faq{max-width:820px;margin:56px auto 0;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:background .3s,border-color .3s}
+details[open]{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.3)}
+summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--sky);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 24px 22px;color:var(--muted)}
+
+/* final */
+.final{padding:110px 40px;border-radius:32px;border:1px solid rgba(59,130,246,.35);background:radial-gradient(600px circle at 50% 0%,rgba(59,130,246,.25),transparent 70%),linear-gradient(180deg,#0B1532,#070C1B);text-align:center;overflow:hidden;position:relative}
+.final img{width:84px;height:84px;margin:0 auto 22px;animation:bob 6s ease-in-out infinite}
+.final .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:32px}
+footer{padding:50px 0 60px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:30px}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+.foot a:hover{color:var(--text)}
+
+
+/* hero (centered) */
+.hero-center{text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-center .lead{margin-inline:auto}
+.hero-center .cta{justify-content:center}
+.hero{min-height:92svh}
+.scroll-cue{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;color:var(--muted);letter-spacing:.04em}
+.scroll-cue span{width:26px;height:42px;border-radius:14px;border:2px solid rgba(147,197,253,.45);position:relative}
+.scroll-cue span::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--sky);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+/* 3D scroll journey */
+#journey{height:620vh;padding:0}
+.jsticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.jtitle{position:absolute;top:92px;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .5s,transform .5s}
+.jtitle h2{font-size:clamp(28px,3.4vw,44px);margin-top:8px}
+.jpanel{position:absolute;left:max(4vw,24px);top:50%;width:min(360px,30vw);padding:26px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(23,34,70,.72),rgba(10,16,36,.55));border:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 30px 80px -30px rgba(0,0,0,.7);opacity:0;transform:translate(-30px,-50%);pointer-events:none;
+  transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .6s cubic-bezier(.2,.8,.2,1)}
+.jpanel.on{opacity:1;transform:translate(0,-50%)}
+.jpanel h3{font-size:24px;margin:12px 0 8px}
+.jpanel p{color:var(--muted);font-size:15px}
+.jtag{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky);padding:5px 10px;border-radius:999px;background:rgba(59,130,246,.15)}
+.jflow{display:flex;align-items:center;gap:10px;margin-top:18px}
+.jflow b{font-size:13px;font-weight:800;padding:6px 12px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.jflow b.out{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4);color:var(--okm)}
+.jflow i{flex:1;height:2px;background:linear-gradient(90deg,rgba(147,197,253,.2),rgba(34,197,94,.7));position:relative}
+.jflow i::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid rgba(34,197,94,.9)}
+.jmeter{position:absolute;right:max(4vw,24px);top:50%;transform:translateY(-50%);width:min(300px,26vw);padding:22px;border-radius:22px;
+  background:linear-gradient(160deg,rgba(23,34,70,.72),rgba(10,16,36,.55));border:1px solid var(--line);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  transition:opacity .5s}
+.jm-row{display:flex;justify-content:space-between;gap:12px;font-size:13px;align-items:center}
+.jm-label{color:var(--muted)}
+.jm-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jm-size{font-size:54px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin:8px 0 10px;line-height:1}
+.jm-size small{font-size:18px;color:var(--muted);margin-left:6px;font-weight:600}
+.jm-bar{height:8px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin-bottom:12px}
+.jm-bar b{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#3B82F6,#34D399)}
+.jm-saved{font-weight:800;color:var(--okm)}
+.jm-badge{display:flex;align-items:center;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.jm-badge svg{width:18px;height:18px;color:var(--ok);flex:none}
+.jm-badge b{color:var(--okm)}
+.jdots{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+.jdots i{width:30px;height:4px;border-radius:4px;background:rgba(255,255,255,.14);overflow:hidden;position:relative}
+.jdots i::after{content:"";position:absolute;inset:0;background:var(--blue);transform:scaleX(var(--f,0));transform-origin:left}
+#journey.static{height:auto;padding:80px 0}
+#journey.static .jsticky{position:relative;height:auto;display:grid;gap:18px;padding:0 20px;max-width:760px;margin:0 auto}
+#journey.static #scene,#journey.static .jmeter,#journey.static .jdots{display:none}
+#journey.static .jtitle,#journey.static .jpanel{position:relative;inset:auto;transform:none;opacity:1;width:auto;top:auto;left:auto}
+@media (max-width:960px){
+  .jpanel{left:16px;right:16px;width:auto;top:auto;bottom:18px;transform:translateY(20px);padding:18px}
+  .jpanel.on{transform:none}
+  .jpanel p{font-size:14px}
+  .jpanel h3{font-size:19px;margin:8px 0 4px}
+  .jflow{margin-top:10px}
+  .jmeter{top:150px;right:16px;left:auto;transform:none;width:auto;min-width:170px;padding:12px 14px}
+  .jm-size{font-size:30px;margin:4px 0 6px}.jm-badge,.jm-row:first-child{display:none}
+  .jtitle{top:78px}.jtitle h2{font-size:24px}
+  .jdots{display:none}
+}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#3B82F6,#34D399);z-index:60}
+
+@media (max-width:960px){
+  .hero-grid,.how,.compare,.gallery,.plans{grid-template-columns:1fr}
+  .grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}
+  .stage{margin:10px auto 0;max-width:420px}
+  .links{display:none}
+  section{padding:90px 0}
+}
+@media (max-width:600px){
+  .grid,.stats{grid-template-columns:1fr}
+  .step{grid-template-columns:92px 1fr 50px}
+  .menu-demo{padding:22px;min-height:400px;font-size:13px}
+  .ctx{left:22px;top:84px;width:190px;font-size:13px}
+  .sub{left:auto;right:12px;top:200px;min-width:0;font-size:13px}
+  .cursor{left:auto;right:60px;top:280px}
+  .in .cursor{transform:translate(-10px,10px)}
+  .nav .btn-sm span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .in .bar b,.bar b{width:var(--w)}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"></div>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Convert &amp; Compress home"><img src="img/logo.svg" alt="" width="32" height="32">Convert &amp; Compress</a>
+    <nav class="links" aria-label="Main">
+      <a href="#why">Why local</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm store-link" href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-nav&amp;mode=direct" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg><span>Get it free</span></a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-center">
+    <span class="eyebrow reveal">Free file converter for Windows</span>
+    <h1 class="reveal" style="--d:.08s">Convert &amp; compress files.<br><span class="grad">Without uploading them.</span></h1>
+    <p class="lead reveal" style="--d:.16s">Videos, photos, audio, documents and PDFs – converted right on your PC from the File Explorer right-click menu. Faster than online converters, completely private, and no file-size limits.</p>
+    <div class="cta reveal" style="--d:.24s">
+      <a class="btn btn-primary store-link" href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-hero&amp;mode=direct" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a>
+      <a class="btn btn-ghost" href="#journey">Watch it work</a>
+    </div>
+    <p class="note reveal" style="--d:.3s">Free · Windows 10 &amp; 11 · No account · Works offline</p>
+    <a class="scroll-cue reveal" style="--d:.45s" href="#journey" aria-label="Scroll to see a file being converted"><span></span>Scroll to drop a file in</a>
+  </div>
+</section>
+
+<section id="journey" aria-label="See files being converted and compressed on your PC">
+  <div class="jsticky">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="jtitle"><span class="eyebrow">Watch it work</span><h2>One file in. <span class="grad">A smaller one out.</span></h2></div>
+
+    <article class="jpanel" data-stage="0">
+      <span class="jtag">Video</span>
+      <h3>Compress a big video</h3>
+      <p>A 48 MB phone video shrinks to under 10 MB – small enough for WhatsApp, Discord or email – using your PC's own processor.</p>
+      <div class="jflow"><b>MOV</b><i></i><b class="out">MP4</b></div>
+    </article>
+    <article class="jpanel" data-stage="1">
+      <span class="jtag">Photo</span>
+      <h3>iPhone HEIC to JPG</h3>
+      <p>Photos from your phone become JPGs that open everywhere, at full quality and a fraction of the size.</p>
+      <div class="jflow"><b>HEIC</b><i></i><b class="out">JPG</b></div>
+    </article>
+    <article class="jpanel" data-stage="2">
+      <span class="jtag">Scans</span>
+      <h3>Combine images into one PDF</h3>
+      <p>Select eight receipt scans, right-click once and get a single, tidy PDF – one page per image.</p>
+      <div class="jflow"><b>JPG ×8</b><i></i><b class="out">PDF</b></div>
+    </article>
+    <article class="jpanel" data-stage="3">
+      <span class="jtag">Document</span>
+      <h3>Word to PDF</h3>
+      <p>Word, Excel and PowerPoint files become PDFs using the Office already on your PC – ready to send.</p>
+      <div class="jflow"><b>DOCX</b><i></i><b class="out">PDF</b></div>
+    </article>
+
+    <aside class="jmeter" aria-live="off">
+      <div class="jm-row"><span class="jm-label">File</span><span class="jm-name" id="mName">Holiday trip.mov</span></div>
+      <div class="jm-size"><span id="mSize">48.2</span><small>MB</small></div>
+      <div class="jm-bar"><b id="mBar"></b></div>
+      <div class="jm-row"><span class="jm-label" id="mState">Waiting for file</span><span class="jm-saved" id="mSaved"></span></div>
+      <div class="jm-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><span>Processed on this PC<br><b>0 bytes uploaded</b></span></div>
+    </aside>
+    <div class="jdots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<div class="strip" aria-label="Highlights">
+  <div class="marquee">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>100% on-device processing</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 5.1A7 7 0 0119 12M5 12a7 7 0 0011.9 5"/></svg>Never uploaded to a server</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>No account or sign-in</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>No uploads, no queues</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>No file-size limits or watermarks</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01"/></svg>Works offline</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>100% on-device processing</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l18 18M10.6 5.1A7 7 0 0119 12M5 12a7 7 0 0011.9 5"/></svg>Never uploaded to a server</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>No account or sign-in</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>No uploads, no queues</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg>No file-size limits or watermarks</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 20h.01"/></svg>Works offline</span>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Why local beats online</span>
+    <h2 class="reveal" style="--d:.06s">Your files never leave your PC.<br><span class="grad">That's why it's faster and private.</span></h2>
+    <p class="lead reveal" style="--d:.12s">Online converters make you upload your file to a stranger's server, wait in a queue and download it again. Convert &amp; Compress skips all of that and uses your own processor and graphics card.</p>
+    <div class="compare" style="text-align:left">
+      <div class="lane reveal" style="--d:.1s">
+        <h3>Typical online converter <span class="tag">Cloud</span></h3>
+        <div class="steps">
+          <div class="step">Upload 500 MB<span class="bar"><b style="--w:92%"></b></span><em>~4 min</em></div>
+          <div class="step">Wait in queue<span class="bar"><b style="--w:40%"></b></span><em>~1 min</em></div>
+          <div class="step">Convert<span class="bar"><b style="--w:30%"></b></span><em>~1 min</em></div>
+          <div class="step">Download<span class="bar"><b style="--w:60%"></b></span><em>~2 min</em></div>
+        </div>
+        <ul><li>Your file sits on someone else's server</li><li>File-size caps, daily limits and watermarks</li><li>Useless on slow Wi-Fi or offline</li></ul>
+      </div>
+      <div class="lane good reveal" style="--d:.2s">
+        <h3>Convert &amp; Compress <span class="tag">On your PC</span></h3>
+        <div class="steps">
+          <div class="step">Upload<span class="bar"><b style="--w:0%"></b></span><em>none</em></div>
+          <div class="step">Queue<span class="bar"><b style="--w:0%"></b></span><em>none</em></div>
+          <div class="step">Convert<span class="bar"><b style="--w:30%"></b></span><em>~1 min</em></div>
+          <div class="step">Download<span class="bar"><b style="--w:0%"></b></span><em>none</em></div>
+        </div>
+        <ul><li>Files stay on your computer – nothing is uploaded or stored</li><li>No file-size limits, no watermarks, no account</li><li>Works anywhere, even with no internet</li></ul>
+      </div>
+    </div>
+    <p class="note reveal" style="margin-top:18px;font-size:13px;color:var(--muted)">Upload and download times are illustrative for a typical 20 Mbit/s home connection; conversion time depends on your PC.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap how">
+    <div>
+      <span class="eyebrow reveal">How it works</span>
+      <h2 class="reveal" style="--d:.06s">Right-click. Pick. <span class="grad">Done.</span></h2>
+      <p class="lead reveal" style="--d:.12s">No app to open, no files to drag in. Convert &amp; Compress lives in the File Explorer right-click menu.</p>
+      <div class="flow">
+        <div class="reveal" style="--d:.1s"><b>1</b><span><h3>Select your files</h3><p>One file or hundreds – videos, photos, songs, documents, PDFs.</p></span></div>
+        <div class="reveal" style="--d:.18s"><b>2</b><span><h3>Right-click → Convert / Compress</h3><p>Choose a format or a size, like "Compress to fit 25 MB" or "Combine into one PDF".</p></span></div>
+        <div class="reveal" style="--d:.26s"><b>3</b><span><h3>Get the result next to the original</h3><p>One progress window shows everything. Your originals are never overwritten.</p></span></div>
+      </div>
+    </div>
+    <div class="menu-demo reveal" style="--d:.15s" aria-hidden="true">
+      <div class="file"><span class="ic"></span>Holiday clip.mov</div>
+      <div class="ctx">
+        <div>Open</div><div>Share</div><div>Copy as path</div><hr>
+        <div class="hl">Convert / Compress <span>›</span></div><hr>
+        <div>Properties</div>
+      </div>
+      <div class="sub">
+        <div><small>★</small>Compress – balanced (H.264)</div>
+        <div class="on"><small>★</small>Compress to fit 25 MB</div>
+        <div>To MP4 (H.264, high quality)</div>
+        <div>Resize to 1080p</div>
+        <div>To GIF</div>
+        <div>Extract audio (MP3)</div>
+      </div>
+      <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L10 21z" fill="#fff" stroke="#000" stroke-width="1.2"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Everything in one right-click</span>
+    <h2 class="reveal" style="--d:.06s">One tool for every <span class="grad">file you have</span></h2>
+    <p class="lead reveal" style="--d:.12s">Over 50 ready-made actions for 59 file types. Show only the ones you use.</p>
+    <div class="grid" style="text-align:left">
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3>Video converter &amp; compressor</h3><p>Shrink videos to a fraction of their size, fit them into 25 MB or 10 MB for Discord, WhatsApp and email, resize to 1080p/720p or make GIFs.</p><div class="fmt"><span>MP4</span><span>MKV</span><span>WebM</span><span>MOV</span><span>GIF</span></div></article>
+      <article class="card reveal" style="--d:.12s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div><h3>Photo &amp; image converter</h3><p>Turn iPhone HEIC photos into JPG, convert to WebP or AVIF, resize and shrink images for the web.</p><div class="fmt"><span>HEIC</span><span>JPG</span><span>PNG</span><span>WebP</span><span>AVIF</span></div></article>
+      <article class="card reveal" style="--d:.19s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>Combine images into one PDF</h3><p>Receipts, scans and photos become a single multi-page PDF – page-sized to the image or on A4/Letter.</p><div class="fmt"><span>JPG → PDF</span><span>PNG → PDF</span><span>No margins</span></div></article>
+      <article class="card reveal" style="--d:.05s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><h3>Audio converter</h3><p>Convert music, podcasts and voice memos, or pull the soundtrack out of any video.</p><div class="fmt"><span>MP3</span><span>M4A</span><span>FLAC</span><span>WAV</span><span>Opus</span></div></article>
+      <article class="card reveal" style="--d:.12s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h3>Documents &amp; PDF</h3><p>Word, Excel and PowerPoint to PDF using your own Microsoft Office, and PDF pages to images.</p><div class="fmt"><span>DOCX</span><span>XLSX</span><span>PPTX</span><span>PDF</span></div></article>
+      <article class="card reveal" style="--d:.19s"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg></div><h3>Batch everything</h3><p>Select hundreds of files: one window, one queue, with live progress, time left and space saved.</p><div class="fmt"><span>Parallel</span><span>One queue</span><span>Safe names</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top:40px">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow reveal">Take a look</span>
+      <h2 class="reveal" style="--d:.06s">Simple on the outside. <span class="grad">Powerful inside.</span></h2>
+    </div>
+    <div class="feature-shot reveal">
+      <figure class="shot" id="tilt"><img src="img/shot-home.webp" width="1178" height="726" loading="lazy" alt="Convert &amp; Compress settings home screen with Pro features and status"><figcaption>Settings – everything stays on this PC</figcaption></figure>
+    </div>
+    <div class="gallery">
+      <figure class="shot reveal"><img src="img/shot-progress.webp" width="998" height="526" loading="lazy" alt="Progress window showing videos, images, audio and a document converted on the PC"><figcaption>One window for every batch</figcaption></figure>
+      <figure class="shot reveal" style="--d:.1s"><img src="img/shot-combine.webp" width="998" height="526" loading="lazy" alt="Eight receipt scans combined into one PDF, offline"><figcaption>8 images → 1 PDF</figcaption></figure>
+      <figure class="shot reveal"><img src="img/shot-presets.webp" width="1178" height="726" loading="lazy" alt="Presets list with image and PDF actions you can show or hide in the right-click menu"><figcaption>Pick your actions</figcaption></figure>
+      <figure class="shot reveal" style="--d:.1s"><img src="img/shot-menu.webp" width="1178" height="726" loading="lazy" alt="Right-click menu settings with 59 file types"><figcaption>59 file types</figcaption></figure>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><strong><span data-count="59">59</span></strong><span>file types supported</span></div>
+      <div class="stat reveal" style="--d:.08s"><strong><span data-count="50">50</span><span class="sym">+</span></strong><span>one-click actions</span></div>
+      <div class="stat reveal" style="--d:.16s"><strong><span data-count="0">0</span></strong><span>files uploaded, ever</span></div>
+      <div class="stat reveal" style="--d:.24s"><strong><span class="inf">∞</span></strong><span>no file-size limits</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap center">
+    <span class="eyebrow reveal">Pricing</span>
+    <h2 class="reveal" style="--d:.06s">Free for everything you need.</h2>
+    <p class="lead reveal" style="--d:.12s">Pro is an optional one-time upgrade for power users. No subscription, ever.</p>
+    <div class="plans" style="text-align:left">
+      <div class="plan reveal" style="--d:.08s">
+        <h3>Free</h3>
+        <div class="price">$0</div><span style="color:var(--muted)">Forever</span>
+        <ul><li>Every conversion and built-in preset</li><li>Compress to fit 25 MB / 10 MB</li><li>Combine images into one PDF</li><li>Office to PDF, PDF to images</li><li>Batch convert, right-click menu, themes</li></ul>
+        <a class="btn btn-ghost store-link" href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-free&amp;mode=direct" rel="noopener">Download free</a>
+      </div>
+      <div class="plan pro reveal" style="--d:.16s">
+        <h3>Pro</h3>
+        <div class="price">$6.99 <small>once</small></div><span style="color:var(--muted)">In-app, through the Microsoft Store</span>
+        <ul><li>Everything in Free</li><li>Custom presets – sliders or exact FFmpeg options</li><li>Graphics-card encoding for much faster video</li><li>Output folders, overwrite/skip, Recycle Bin</li><li>Strip metadata (location, camera) &amp; parallel videos</li></ul>
+        <a class="btn btn-primary store-link" href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-pro&amp;mode=direct" rel="noopener">Get the app, unlock Pro inside</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:40px">
+  <div class="wrap center">
+    <span class="eyebrow reveal">FAQ</span>
+    <h2 class="reveal" style="--d:.06s">Questions, answered</h2>
+    <div class="faq" style="text-align:left">
+      <details class="reveal"><summary>Are my files uploaded anywhere?</summary><p>No. Convert &amp; Compress processes every file on your own PC. Nothing is uploaded, stored on a server or shared, and it works with no internet connection. The only network request is the Microsoft Store checking whether you own Pro.</p></details>
+      <details class="reveal"><summary>Is it really free?</summary><p>Yes. Every conversion and built-in preset is free, with no watermarks or file-size limits. Pro is an optional one-time add-on for custom presets, graphics-card encoding, output rules and metadata stripping.</p></details>
+      <details class="reveal"><summary>Why is it faster than online converters?</summary><p>Online converters upload your file, put it in a queue and send the result back. Here there's nothing to upload or download – conversion starts instantly on your own processor and graphics card.</p></details>
+      <details class="reveal"><summary>How do I compress a video to 25 MB for Discord or email?</summary><p>Right-click the video in File Explorer, choose Convert / Compress → Compress to fit 25 MB. The app works out the right quality so the result fits.</p></details>
+      <details class="reveal"><summary>Can I combine several images into one PDF?</summary><p>Yes. Select the images, right-click and choose "Combine into one PDF". You get one page per image in File Explorer order, with no margins or on A4/Letter pages.</p></details>
+      <details class="reveal"><summary>Which Windows versions are supported?</summary><p>Windows 10 (version 2004 or newer) and Windows 11, 64-bit. Converting Word, Excel and PowerPoint files needs Microsoft Office installed.</p></details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:40px">
+  <div class="wrap">
+    <div class="final reveal">
+      <img src="img/logo.svg" alt="Convert &amp; Compress app icon" width="84" height="84">
+      <h2>Stop uploading your files.</h2>
+      <p class="lead" style="margin:16px auto 0">Get Convert &amp; Compress free from the Microsoft Store and convert everything right where it is.</p>
+      <div class="cta">
+        <a class="btn btn-primary store-link" href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-footer&amp;mode=direct" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 3h8.5v8.5H3zM12.5 3H21v8.5h-8.5zM3 12.5h8.5V21H3zM12.5 12.5H21V21h-8.5z"/></svg>Get it from Microsoft Store</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Pratik Pansare · Convert &amp; Compress: Local File Converter</span>
+    <nav aria-label="Footer">
+      <a href="https://apps.microsoft.com/detail/9P6XKK0WPBR7?cid=website-footer-link" rel="noopener">Microsoft Store</a>
+      <a href="https://pratikpansare.github.io/convert-compress-privacy/">Privacy policy</a>
+      <a href="https://github.com/PratikPansare/convert-compress-privacy/issues" rel="noopener">Support</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // reveal on scroll
+  var io = new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  // header + progress bar
+  var header=document.querySelector('header'), bar=document.querySelector('.progress');
+  function onScroll(){
+    var y=scrollY, h=document.documentElement.scrollHeight-innerHeight;
+    header.classList.toggle('scrolled', y>20);
+    bar.style.transform='scaleX('+(h>0?y/h:0)+')';
+  }
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  if(reduce) return;
+  // spotlight on cards
+  document.querySelectorAll('.card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');});
+  });
+  // hero tilt
+  var dev=document.getElementById('device'), stage=document.querySelector('.stage');
+  if(stage&&dev){stage.addEventListener('pointermove',function(e){var r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;dev.style.transform='perspective(800px) rotateY('+(x*14)+'deg) rotateX('+(-y*14)+'deg)';});
+    stage.addEventListener('pointerleave',function(){dev.style.transform='';});}
+  // featured screenshot flattens as it scrolls into view
+  var tilt=document.getElementById('tilt');
+  if(tilt){addEventListener('scroll',function(){var r=tilt.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight*.75)));
+    tilt.style.transform='rotateX('+(16*(1-p)).toFixed(2)+'deg) scale('+(.94+.06*p).toFixed(3)+')';},{passive:true});}
+  // count-up
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target,end=+el.dataset.count,t0=performance.now();cio.unobserve(el);
+    (function tick(t){var p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);});},{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){if(+el.dataset.count>0){el.textContent='0';cio.observe(el);}});
+})();
+</script>
+<script>setTimeout(function(){if(!window.__sceneOK){var j=document.getElementById("journey");if(j)j.classList.add("static");}},5000);</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const section=document.getElementById('journey'), canvas=document.getElementById('scene');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fail=()=>section.classList.add('static');
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'}); }catch(e){ fail(); }
+if(renderer && !reduce) init(); else fail();
+
+function init(){
+  window.__sceneOK=true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  const scene=new THREE.Scene();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(new RoomEnvironment(),0.04).texture;
+  const camera=new THREE.PerspectiveCamera(34,1,0.1,100);
+
+  scene.add(new THREE.HemisphereLight(0x9cc2ff,0x0a0f22,0.7));
+  const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(4,7,6); scene.add(key);
+  const rim=new THREE.PointLight(0x3b82f6,30,12); rim.position.set(-3,2,-2); scene.add(rim);
+
+  // ---------- laptop ----------
+  const L=new THREE.Group(); scene.add(L);
+  const alu=new THREE.MeshStandardMaterial({color:0x2c3756,metalness:.75,roughness:.28});
+  const black=new THREE.MeshStandardMaterial({color:0x05070f,metalness:.2,roughness:.5});
+  const greenGlow=new THREE.MeshStandardMaterial({color:0x22c55e,emissive:0x22c55e,emissiveIntensity:1});
+  const base=new THREE.Mesh(new RoundedBoxGeometry(4.4,.16,3.0,4,.07),alu); base.position.y=-1.0; L.add(base);
+  // keyboard
+  const kc=document.createElement('canvas'); kc.width=1024; kc.height=360; const kx=kc.getContext('2d');
+  kx.fillStyle='#0b1020'; kx.fillRect(0,0,1024,360);
+  const rows=[14,14,13,12,9];
+  rows.forEach((n,r)=>{const w=(1024-40)/14.4; for(let c=0;c<n;c++){const kw=(r===4&&c===4)?w*5.2:w-8; let x=20+c*w+(r*w*.18); if(r===4&&c>4)x+=w*4.2; kx.fillStyle='#1a2340'; kx.beginPath(); kx.roundRect(x,18+r*68,kw,56,9); kx.fill(); kx.fillStyle='rgba(96,165,250,.18)'; kx.fillRect(x+6,18+r*68+50,kw-12,3);}});
+  const kt=new THREE.CanvasTexture(kc); kt.colorSpace=THREE.SRGBColorSpace; kt.anisotropy=8;
+  const keys=new THREE.Mesh(new THREE.PlaneGeometry(3.7,1.3),new THREE.MeshStandardMaterial({map:kt,roughness:.6,emissive:0x3b82f6,emissiveMap:kt,emissiveIntensity:.15}));
+  keys.rotation.x=-Math.PI/2; keys.position.set(0,-.918,-.42); L.add(keys);
+  const pad=new THREE.Mesh(new RoundedBoxGeometry(1.4,.012,.85,2,.005),new THREE.MeshStandardMaterial({color:0x3a4668,metalness:.6,roughness:.35}));
+  pad.position.set(0,-.918,.88); L.add(pad);
+  const led=new THREE.Mesh(new THREE.BoxGeometry(.18,.025,.02),greenGlow); led.position.set(0,-1.0,1.51); L.add(led);
+  const hinge=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.6,20),alu); hinge.rotation.z=Math.PI/2; hinge.position.set(0,-.9,-1.45); L.add(hinge);
+  // lid with live screen
+  const lid=new THREE.Group(); lid.position.set(0,-.92,-1.45); L.add(lid);
+  const shell=new THREE.Mesh(new RoundedBoxGeometry(4.4,2.95,.09,4,.05),alu); shell.position.set(0,1.5,0); lid.add(shell);
+  const bezel=new THREE.Mesh(new THREE.PlaneGeometry(4.28,2.83),black); bezel.position.set(0,1.5,.047); lid.add(bezel);
+  const sc=document.createElement('canvas'); sc.width=1280; sc.height=800; const sx2=sc.getContext('2d');
+  const stex=new THREE.CanvasTexture(sc); stex.colorSpace=THREE.SRGBColorSpace; stex.anisotropy=8;
+  const screenMat=new THREE.MeshBasicMaterial({map:stex,toneMapped:false}); screenMat.emissiveIntensity=1;
+  const screen=new THREE.Mesh(new THREE.PlaneGeometry(4.08,2.55),screenMat); screen.position.set(0,1.52,.049); lid.add(screen);
+  const cam=new THREE.Mesh(new THREE.CircleGeometry(.025,16),new THREE.MeshBasicMaterial({color:0x1e293b})); cam.position.set(0,2.87,.049); lid.add(cam);
+  const screenLight=new THREE.PointLight(0x60a5fa,4,6); screenLight.position.set(0,.6,-.6); scene.add(screenLight);
+  const glowLight=new THREE.PointLight(0x34d399,0,6); glowLight.position.set(0,.4,.6); scene.add(glowLight);
+  // floor: soft shadow + "stays on this device" boundary ring
+  const sh=document.createElement('canvas'); sh.width=sh.height=128; const shx=sh.getContext('2d');
+  const g=shx.createRadialGradient(64,64,4,64,64,64); g.addColorStop(0,'rgba(0,0,0,.7)'); g.addColorStop(1,'rgba(0,0,0,0)'); shx.fillStyle=g; shx.fillRect(0,0,128,128);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(8,5.5),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false}));
+  floor.rotation.x=-Math.PI/2; floor.position.y=-1.09; scene.add(floor);
+  const ringMat=new THREE.MeshBasicMaterial({color:0x22c55e,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide});
+  const bound=new THREE.Mesh(new THREE.RingGeometry(3.45,3.5,128),ringMat); bound.rotation.x=-Math.PI/2; bound.position.y=-1.08; scene.add(bound);
+  const bound2=new THREE.Mesh(new THREE.RingGeometry(3.3,3.62,128),new THREE.MeshBasicMaterial({color:0x22c55e,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide}));
+  bound2.rotation.x=-Math.PI/2; bound2.position.y=-1.085; scene.add(bound2);
+
+  // the mini app window drawn on the laptop screen
+  let lastKey='';
+  function drawScreen(st){
+    const key=JSON.stringify(st); if(key===lastKey) return; lastKey=key;
+    const x=sx2, W=1280, H=800;
+    const bg=x.createLinearGradient(0,0,W,H); bg.addColorStop(0,'#0d1f4a'); bg.addColorStop(1,'#050b1e'); x.fillStyle=bg; x.fillRect(0,0,W,H);
+    const r=x.createRadialGradient(980,140,10,980,140,520); r.addColorStop(0,'rgba(59,130,246,.35)'); r.addColorStop(1,'rgba(59,130,246,0)'); x.fillStyle=r; x.fillRect(0,0,W,H);
+    const r2=x.createRadialGradient(220,700,10,220,700,480); r2.addColorStop(0,'rgba(34,197,94,.18)'); r2.addColorStop(1,'rgba(34,197,94,0)'); x.fillStyle=r2; x.fillRect(0,0,W,H);
+    // taskbar
+    x.fillStyle='rgba(10,16,34,.85)'; x.fillRect(0,H-64,W,64);
+    [W/2-90,W/2-30,W/2+30,W/2+90].forEach((cx,n)=>{x.fillStyle=n===1?'#22c55e':'rgba(147,197,253,.35)'; x.beginPath(); x.roundRect(cx-20,H-52,40,40,9); x.fill();});
+    // window
+    const wx=170,wy=120,ww=940,wh=470;
+    x.fillStyle='#121a30'; x.beginPath(); x.roundRect(wx,wy,ww,wh,22); x.fill();
+    x.fillStyle='#0c1326'; x.beginPath(); x.roundRect(wx,wy,ww,64,[22,22,0,0]); x.fill();
+    x.fillStyle='#22c55e'; x.beginPath(); x.roundRect(wx+26,wy+18,28,28,7); x.fill();
+    x.fillStyle='#cfd8ee'; x.font='600 26px Inter,Segoe UI,sans-serif'; x.textBaseline='middle'; x.fillText('Convert & Compress',wx+70,wy+33);
+    x.fillStyle='#eaf0fb'; x.font='800 54px Inter,Segoe UI,sans-serif'; x.fillText(st.head,wx+40,wy+128);
+    x.fillStyle='#93a4c6'; x.font='500 26px Inter,Segoe UI,sans-serif'; x.fillText(st.sub,wx+42,wy+180);
+    // bar
+    x.fillStyle='rgba(255,255,255,.08)'; x.beginPath(); x.roundRect(wx+40,wy+222,ww-80,22,11); x.fill();
+    if(st.prog>0){const bw=(ww-80)*st.prog; const gb=x.createLinearGradient(wx+40,0,wx+40+bw,0); gb.addColorStop(0,'#3b82f6'); gb.addColorStop(1,'#34d399'); x.fillStyle=gb; x.beginPath(); x.roundRect(wx+40,wy+222,Math.max(22,bw),22,11); x.fill();}
+    // file row
+    x.fillStyle='rgba(255,255,255,.05)'; x.beginPath(); x.roundRect(wx+40,wy+276,ww-80,88,16); x.fill();
+    x.fillStyle=st.done?'#22c55e':'#3b82f6'; x.beginPath(); x.arc(wx+84,wy+320,16,0,Math.PI*2); x.fill();
+    x.fillStyle='#eaf0fb'; x.font='600 30px Inter,Segoe UI,sans-serif'; x.fillText(st.name,wx+118,wy+320);
+    x.textAlign='right'; x.fillStyle=st.done?'#86efac':'#cfd8ee'; x.font='700 30px Inter,Segoe UI,sans-serif'; x.fillText(st.size,wx+ww-64,wy+320); x.textAlign='left';
+    // privacy badge
+    x.fillStyle='rgba(34,197,94,.14)'; x.beginPath(); x.roundRect(wx+40,wy+392,420,48,24); x.fill();
+    x.fillStyle='#86efac'; x.font='700 24px Inter,Segoe UI,sans-serif'; x.fillText('● On this laptop · 0 bytes uploaded',wx+62,wy+417);
+    stex.needsUpdate=true;
+  }
+  // ---------- files ----------
+  const STAGES=[
+    {in:['MOV','Holiday trip.mov',48.2,'#6366F1'], out:['MP4','Holiday trip.mp4',9.6,'#3B82F6']},
+    {in:['HEIC','IMG_2041.heic',4.1,'#0EA5E9'], out:['JPG','IMG_2041.jpg',1.2,'#22C55E'], },
+    {in:['JPG','Receipt scans (8)',6.4,'#F59E0B'], out:['PDF','Receipts.pdf',5.9,'#EF4444'], stack:3},
+    {in:['DOCX','Report.docx',2.3,'#2563EB'], out:['PDF','Report.pdf',.4,'#EF4444']},
+  ];
+  function label(ext,name,size,color){
+    const c=document.createElement('canvas'); c.width=512; c.height=668; const x=c.getContext('2d');
+    x.fillStyle='#F8FAFF'; x.fillRect(0,0,512,668);
+    x.fillStyle='#CBD5E8'; x.beginPath(); x.moveTo(392,0); x.lineTo(512,120); x.lineTo(420,120); x.quadraticCurveTo(392,120,392,92); x.closePath(); x.fill();
+    x.fillStyle=color; x.beginPath(); x.roundRect(44,150,424,190,26); x.fill();
+    x.fillStyle='#fff'; x.font='800 '+(ext.length>3?108:128)+'px Inter,Segoe UI,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(ext,256,248);
+    x.fillStyle='#D7DEEC'; [390,430,470].forEach((y,i)=>{x.beginPath(); x.roundRect(44,y,i==2?260:424,18,9); x.fill();});
+    x.fillStyle='#0F172A'; x.textAlign='left'; x.font='700 34px Inter,Segoe UI,sans-serif'; x.fillText(name.length>20?name.slice(0,19)+'…':name,44,548);
+    x.fillStyle=color; x.font='800 40px Inter,Segoe UI,sans-serif'; x.fillText(size+' MB',44,606);
+    const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t;
+  }
+  // Paper = one rounded-rectangle shape (corners match the label exactly): a matte body extruded from it,
+  // and the label on a separate front face, so edges never pick up the label image or shine.
+  const PW=1.3, PH=1.7, PR=.091, PD=.04;
+  const pshape=new THREE.Shape();
+  pshape.moveTo(-PW/2+PR,-PH/2); pshape.lineTo(PW/2-PR,-PH/2); pshape.quadraticCurveTo(PW/2,-PH/2,PW/2,-PH/2+PR);
+  pshape.lineTo(PW/2,PH/2-PR); pshape.quadraticCurveTo(PW/2,PH/2,PW/2-PR,PH/2); pshape.lineTo(-PW/2+PR,PH/2);
+  pshape.quadraticCurveTo(-PW/2,PH/2,-PW/2,PH/2-PR); pshape.lineTo(-PW/2,-PH/2+PR); pshape.quadraticCurveTo(-PW/2,-PH/2,-PW/2+PR,-PH/2);
+  const bodyGeo=new THREE.ExtrudeGeometry(pshape,{depth:PD,bevelEnabled:false,curveSegments:12}); bodyGeo.translate(0,0,-PD/2);
+  const faceGeo=new THREE.ShapeGeometry(pshape,12);
+  {const pos=faceGeo.attributes.position, uv=faceGeo.attributes.uv; for(let n=0;n<pos.count;n++) uv.setXY(n,(pos.getX(n)+PW/2)/PW,(pos.getY(n)+PH/2)/PH); uv.needsUpdate=true;}
+  const edgeMat=new THREE.MeshStandardMaterial({color:0xc3cde0,roughness:.9,metalness:0,envMapIntensity:.2});
+  function fileMesh(def){
+    const g=new THREE.Group();
+    g.add(new THREE.Mesh(bodyGeo,edgeMat));
+    const face=new THREE.Mesh(faceGeo,new THREE.MeshStandardMaterial({map:label(...def),roughness:.75,metalness:0,envMapIntensity:.35}));
+    face.position.z=PD/2+.001; g.add(face);
+    return g;
+  }
+  const ins=STAGES.map(s=>{const g=new THREE.Group(); for(let k=0;k<(s.stack||1);k++){const f=fileMesh(s.in); f.position.set(k*.09,-k*.07,-k*.06); f.rotation.z=k*.05; g.add(f);} scene.add(g); return g;});
+  const outs=STAGES.map(s=>{const f=fileMesh(s.out); scene.add(f); return f;});
+
+  // ---------- scroll timeline ----------
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,t)=>a+(b-a)*t;
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2, out3=t=>1-Math.pow(1-t,3);
+  const panels=[...document.querySelectorAll('.jpanel')], dots=[...document.querySelectorAll('.jdots i')];
+  const mName=document.getElementById('mName'), mSize=document.getElementById('mSize'), mBar=document.getElementById('mBar'),
+        mState=document.getElementById('mState'), mSaved=document.getElementById('mSaved'), title=document.querySelector('.jtitle');
+  let target=0, cur=0, mobile=false, visible=true;
+  function measure(){const r=section.getBoundingClientRect(); target=clamp(-r.top/(section.offsetHeight-innerHeight));}
+  addEventListener('scroll',measure,{passive:true});
+  function resize(){const w=canvas.clientWidth,h=canvas.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); mobile=w<960; measure();}
+  addEventListener('resize',resize); resize();
+  new IntersectionObserver(e=>{visible=e[0].isIntersecting;},{rootMargin:'100px'}).observe(section);
+
+  const N=STAGES.length, INTRO=.06;
+  let lastStage=-1, clock=new THREE.Clock(), spin=0;
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!visible) return;
+    const dt=Math.min(clock.getDelta(),.05);
+    cur+= (target-cur)*Math.min(1,dt*7);           // smooth, fluid follow of the scroll position
+    const p=cur, q=clamp((p-INTRO)/(1-INTRO)), sp=q*N, i=Math.min(N-1,Math.floor(sp)), t=clamp(sp-i);
+    // camera gently orbits as you scroll
+    const orbit=lerp(-.5,.5,p);
+    const dist=mobile?21:12.5, camY=mobile?3.2:2.9;
+    camera.position.set(Math.sin(orbit)*dist*.34, camY-p*.6, Math.cos(orbit)*dist);
+    camera.lookAt(0, mobile?.5:.35, -.3);
+    // intro: the laptop lid opens
+    const intro=out3(clamp(p/INTRO));
+    lid.rotation.x=lerp(Math.PI/2-.04,-.28,intro);
+    L.rotation.y=lerp(-.4,0,intro)+Math.sin(p*Math.PI*2)*.05;
+    ringMat.opacity=.12+.28*intro;
+    title.style.opacity=String(1-clamp((p-.015)/.05)); title.style.transform='translateY('+(-clamp(p/.06)*30)+'px)';
+
+    const SCREEN=new THREE.Vector3(0,.5,-1.75);
+    STAGES.forEach((s,k)=>{
+      const inG=ins[k], outG=outs[k];
+      let lt= k<i?1:(k>i?0:t); if(p<INTRO) lt=0;
+      // input: drops from above, hovers in front of the screen, then flies into it
+      const drop=ease(clamp(lt/.3)), enter=ease(clamp((lt-.3)/.14));
+      inG.visible= lt>0.001 && lt<.45;
+      const hx=lerp(-1.4,0,drop), hy=lerp(6.8,1.35,drop), hz=lerp(1.4,.9,drop);
+      inG.position.set(lerp(hx,SCREEN.x,enter), lerp(hy,SCREEN.y,enter), lerp(hz,SCREEN.z+.1,enter));
+      inG.rotation.set(lerp(lerp(-.6,-.1,drop),-.28,enter), lerp(.9,0,drop), lerp(.5,0,drop));
+      inG.scale.setScalar(lerp(.95,.12,enter));
+      // output: comes back out of the screen, turns to the viewer, then lands on the laptop deck
+      const emerge=out3(clamp((lt-.66)/.2)), park=ease(clamp((lt-.88)/.12));
+      const px=1.5-k*.04, py=-.89+k*.022, pz=.7+k*.05;
+      const ex=lerp(SCREEN.x,1.35,emerge), ey=lerp(SCREEN.y,.75,emerge), ez=lerp(SCREEN.z+.1,1.6,emerge);
+      if(k<i){ outG.visible=true; outG.position.set(px,py,pz); outG.rotation.set(-Math.PI/2+.02,0,-.35+k*.18); outG.scale.setScalar(.46); }
+      else{
+        outG.visible= lt>.66;
+        outG.position.set(lerp(ex,px,park), lerp(ey,py,park), lerp(ez,pz,park));
+        outG.rotation.set(lerp(lerp(-.28,-.08,emerge),-Math.PI/2+.02,park), lerp(lerp(0,-.3,emerge),0,park), lerp(0,-.35+k*.18,park));
+        outG.scale.setScalar(lerp(lerp(.12,.7,emerge),.46,park));
+      }
+    });
+
+    // laptop "working" for the active stage
+    const proc= p<INTRO?0:clamp((t-.42)/.26), pulse=Math.sin(proc*Math.PI);
+    screenMat.color.setScalar(.9+pulse*.1); screenLight.intensity=3+pulse*7; glowLight.intensity=pulse*5;
+    keys.material.emissiveIntensity=.12+pulse*.5;
+    greenGlow.emissiveIntensity= (t>.66&&p>INTRO)?2.4 : .4+pulse*1.6*(Math.sin(performance.now()/90)>0?1:.3);
+    ringMat.opacity=(.12+.28*intro)*(1+pulse*.8);
+
+    // panels + live meter + the app on the screen
+    const st= p<INTRO? -1 : i;
+    if(st!==lastStage){panels.forEach((el,n)=>el.classList.toggle('on',n===st)); lastStage=st;}
+    dots.forEach((d,n)=>d.style.setProperty('--f', n<i?1:(n===i?t:0)));
+    const S=STAGES[Math.max(0,i)], inS=S.in[2], outS=S.out[2];
+    const size= t<.42||p<INTRO ? inS : lerp(inS,outS,ease(proc));
+    const done=t>.66 && p>=INTRO;
+    mSize.textContent=size.toFixed(1);
+    mName.textContent= done ? S.out[1] : S.in[1];
+    mBar.style.width=(proc*100).toFixed(1)+'%';
+    mState.textContent= p<INTRO?'Waiting for a file': t<.3?'Dropping in…': t<.42?'Reading on your laptop…': t<.68?'Converting locally…':'Done – saved next to the original';
+    mSaved.textContent= proc>.02 ? '−'+Math.round((1-size/inS)*100)+'%' : '';
+    drawScreen({
+      head: p<INTRO?'Ready': t<.42?'Opening file…': done?'All done':'Converting '+Math.round(proc*100)+'%',
+      sub: p<INTRO?'Right-click any file to convert it': done?('Saved '+S.out[1]+' next to the original'):(S.in[0]+'  →  '+S.out[0]+'  ·  on this PC'),
+      prog: p<INTRO?0:(done?1:Math.round(proc*50)/50), name: done?S.out[1]:S.in[1],
+      size: (t<.42||p<INTRO)? inS.toFixed(1)+' MB' : inS.toFixed(1)+' → '+size.toFixed(1)+' MB', done});
+    renderer.render(scene,camera);
+  }
+  frame();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pratikpansare.github.io/convert-compress/sitemap.xml
